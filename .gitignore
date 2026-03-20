@@ -1,0 +1,25 @@
+# 环境变量
+.env
+
+# Go
+exe/
+exe.test/
+*.test
+*.out
+
+# 依赖
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 临时文件
+*.log
+*.tmp
+
+# Swagger 生成文件（可选，也可以提交）
+# docs/
