@@ -35,7 +35,7 @@ func GetItems(c *gin.Context) {
 // @Produce json
 // @Param id path int true "物品 ID"
 // @Success 200 {object} model.Item
-// @Failure 404 {object} gin.H
+// @Failure 404 {object} map[string]interface{}
 // @Router /api/v1/items/{id} [get]
 func GetItem(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Param("id"), 10, 32)
@@ -84,7 +84,7 @@ func CreateItem(c *gin.Context) {
 // @Param id path int true "物品 ID"
 // @Param item body model.Item true "物品信息"
 // @Success 200 {object} model.Item
-// @Failure 404 {object} gin.H
+// @Failure 404 {object} map[string]interface{}
 // @Router /api/v1/items/{id} [put]
 func UpdateItem(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Param("id"), 10, 32)
@@ -120,7 +120,7 @@ func UpdateItem(c *gin.Context) {
 // @Produce json
 // @Param id path int true "物品 ID"
 // @Success 204
-// @Failure 404 {object} gin.H
+// @Failure 404 {object} map[string]interface{}
 // @Router /api/v1/items/{id} [delete]
 func DeleteItem(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Param("id"), 10, 32)

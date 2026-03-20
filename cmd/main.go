@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 
+	_ "github.com/example/gin-gorm-app/docs"
 	"github.com/example/gin-gorm-app/configs"
 	"github.com/example/gin-gorm-app/internal/client"
 	"github.com/example/gin-gorm-app/internal/database"
