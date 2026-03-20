@@ -18,7 +18,18 @@
       "Bash(powershell -Command \"Move-Item -Path 'openspec/changes/login-api' -Destination 'openspec/changes/archive/2026-03-20-login-api' -Force\")",
       "Bash(go run:*)",
       "Bash(mysql:*)",
-      "Bash(findstr \"3306\")"
+      "Bash(findstr \"3306\")",
+      "Bash(curl -s http://localhost:8080/swagger/index.html)",
+      "Bash(curl -s http://localhost:8080/swagger/doc.json)",
+      "Bash(curl:*)",
+      "Bash(netstat -ano)",
+      "Bash(findstr \":8080\")",
+      "Bash(findstr \"LISTENING\")",
+      "Bash(taskkill:*)",
+      "Bash(cmd //c \"taskkill /F /PID 2060\")",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
     ]
   }
 }
