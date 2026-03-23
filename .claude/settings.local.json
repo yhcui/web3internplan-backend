@@ -29,7 +29,10 @@
       "Bash(cmd //c \"taskkill /F /PID 2060\")",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(swag:*)",
+      "Bash(findstr :8080)",
+      "Bash(powershell \"Stop-Process -Id 23020 -Force\")"
     ]
   }
 }

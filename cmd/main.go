@@ -35,7 +35,7 @@ func main() {
 	}
 
 	// 自动迁移模型
-	if err := database.GetDB().AutoMigrate(&model.Item{}); err != nil {
+	if err := database.GetDB().AutoMigrate(&model.Item{}, &model.Banner{}); err != nil {
 		log.Fatalf("数据库迁移失败：%v", err)
 	}
 
@@ -53,6 +53,9 @@ func main() {
 	log.Printf("Swagger UI: http://localhost%s/swagger/index.html", addr)
 	log.Printf("登录接口：POST http://localhost%s/login", addr)
 	log.Printf("Items 接口：http://localhost%s/api/v1/items", addr)
+	log.Printf("Banners 接口：http://localhost%s/api/v1/banners", addr)
+	log.Printf("图片上传：POST http://localhost%s/api/v1/banners/upload", addr)
+	log.Printf("图片访问：http://localhost%s/uploads/banners/{filename}", addr)
 
 	if err := r.Run(addr); err != nil {
 		log.Fatalf("启动服务器失败：%v", err)

@@ -41,6 +41,60 @@ definitions:
       msg:
         type: string
     type: object
+  handler.BannerListResponse:
+    properties:
+      list:
+        items:
+          $ref: '#/definitions/model.Banner'
+        type: array
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total:
+        type: integer
+    type: object
+  handler.UploadBannerImageResponse:
+    properties:
+      filename:
+        description: 保存的文件名
+        type: string
+      size:
+        description: 文件大小
+        type: integer
+      url:
+        description: 图片访问 URL
+        type: string
+    type: object
+  model.Banner:
+    properties:
+      banner_image:
+        description: 图片 URL 或路径
+        type: string
+      button_text:
+        description: 按钮文字
+        type: string
+      created_at:
+        description: 创建时间（只读）
+        type: string
+      id:
+        type: integer
+      main_title:
+        description: 主标题
+        type: string
+      status:
+        description: 状态
+        type: string
+      sub_title:
+        description: 副标题
+        type: string
+      tag:
+        description: 横幅分类/标签
+        type: string
+      updated_at:
+        description: 最后更新时间（只读）
+        type: string
+    type: object
   model.Item:
     properties:
       created_at:
@@ -73,6 +127,177 @@ info:
   title: Go Gin GORM API
   version: "1.0"
 paths:
+  /api/v1/banners:
+    get:
+      consumes:
+      - application/json
+      description: 分页获取 banners 列表，支持按 status 和 tag 筛选
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - description: 状态：active/draft
+        in: query
+        name: status
+        type: string
+      - description: 标签分类
+        in: query
+        name: tag
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.BannerListResponse'
+      summary: 获取 banners 列表
+      tags:
+      - banners
+    post:
+      consumes:
+      - application/json
+      description: 创建新的 banner
+      parameters:
+      - description: Banner 信息
+        in: body
+        name: banner
+        required: true
+        schema:
+          $ref: '#/definitions/model.Banner'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.Banner'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 创建 banner
+      tags:
+      - banners
+  /api/v1/banners/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除指定的 banner
+      parameters:
+      - description: Banner ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 删除 banner
+      tags:
+      - banners
+    get:
+      consumes:
+      - application/json
+      description: 根据 ID 获取 banner 详情
+      parameters:
+      - description: Banner ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Banner'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 获取单个 banner
+      tags:
+      - banners
+    put:
+      consumes:
+      - application/json
+      description: 更新指定的 banner
+      parameters:
+      - description: Banner ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Banner 信息
+        in: body
+        name: banner
+        required: true
+        schema:
+          $ref: '#/definitions/model.Banner'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Banner'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 更新 banner
+      tags:
+      - banners
+  /api/v1/banners/upload:
+    post:
+      consumes:
+      - multipart/form-data
+      description: 上传 banner 图片到本地存储
+      parameters:
+      - description: 图片文件
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.UploadBannerImageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 上传 banner 图片
+      tags:
+      - banners
   /api/v1/items:
     get:
       consumes:

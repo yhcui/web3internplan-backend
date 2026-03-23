@@ -1,6 +1,13 @@
 # 环境变量
 .env
 
+#图片
+uploads/
+
+# cc
+.claude/
+.claude/**
+
 # Go
 exe/
 exe.test/
@@ -23,3 +30,4 @@ vendor/
 
 # Swagger 生成文件（可选，也可以提交）
 # docs/
+
