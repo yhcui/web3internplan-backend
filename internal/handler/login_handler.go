@@ -22,7 +22,7 @@ import (
 // @Failure 400 {object} map[string]string "请求参数错误"
 // @Failure 503 {object} map[string]string "外部服务不可用"
 // @Failure 504 {object} map[string]string "请求超时"
-// @Router /api/v1/login [post]
+// @Router /login [post]
 func Login(authClient *client.AuthClient) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var req model.LoginRequest

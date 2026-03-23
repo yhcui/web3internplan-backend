@@ -83,7 +83,7 @@ go build -o server.exe cmd/main.go
 | 方法 | 路径 | 描述 |
 |------|------|------|
 | GET | /health | 健康检查 |
-| POST | /api/v1/login | 用户登录 |
+| POST | /login | 用户登录 |
 | GET | /api/v1/items | 获取物品列表 |
 | POST | /api/v1/items | 创建物品 |
 | PUT | /api/v1/items/:id | 更新物品 |

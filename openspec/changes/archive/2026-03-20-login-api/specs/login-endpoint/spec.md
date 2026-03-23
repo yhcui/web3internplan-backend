@@ -2,10 +2,10 @@
 
 ### 需求：系统必须提供登录接口
 
-系统必须提供 POST /api/v1/login 接口，接受 JSON 格式的登录请求。
+系统必须提供 POST /login 接口，接受 JSON 格式的登录请求。
 
 #### 场景：接收登录请求
-- **当** 客户端发送 POST 请求到 /api/v1/login
+- **当** 客户端发送 POST 请求到 /login
 - **那么** 系统必须接受 Content-Type 为 application/json 的请求
 
 ### 需求：登录接口必须验证请求格式

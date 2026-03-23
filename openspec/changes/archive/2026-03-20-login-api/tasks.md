@@ -26,7 +26,7 @@
 ## 5. 路由配置
 
 - [x] 5.1 在 internal/router/setup.go 中添加登录路由
-- [x] 5.2 配置 POST /api/v1/login 路由
+- [x] 5.2 配置 POST /login 路由
 
 ## 6. 验证
 

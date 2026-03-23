@@ -7,11 +7,16 @@
         "version": "1.0"
     },
     "host": "localhost:8080",
-    "basePath": "/api/v1",
+    "basePath": "/",
     "paths": {
         "/api/v1/items": {
             "get": {
-                "description": "获取物品列表",
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "获取物品列表（需要认证）",
                 "consumes": [
                     "application/json"
                 ],
@@ -35,7 +40,12 @@
                 }
             },
             "post": {
-                "description": "创建新的物品",
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "创建新的物品（需要认证）",
                 "consumes": [
                     "application/json"
                 ],
@@ -69,7 +79,12 @@
         },
         "/api/v1/items/{id}": {
             "get": {
-                "description": "根据 ID 获取物品详情",
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "根据 ID 获取物品详情（需要认证）",
                 "consumes": [
                     "application/json"
                 ],
@@ -106,7 +121,12 @@
                 }
             },
             "put": {
-                "description": "更新指定的物品",
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "更新指定的物品（需要认证）",
                 "consumes": [
                     "application/json"
                 ],
@@ -152,7 +172,12 @@
                 }
             },
             "delete": {
-                "description": "删除指定的物品",
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "删除指定的物品（需要认证）",
                 "consumes": [
                     "application/json"
                 ],
@@ -186,7 +211,7 @@
                 }
             }
         },
-        "/api/v1/login": {
+        "/login": {
             "post": {
                 "description": "调用外部认证服务进行用户登录",
                 "consumes": [
@@ -349,6 +374,13 @@
                     "type": "string"
                 }
             }
+        }
+    },
+    "securityDefinitions": {
+        "BearerAuth": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
         }
     }
 }

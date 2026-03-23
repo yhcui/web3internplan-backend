@@ -1,4 +1,4 @@
-basePath: /api/v1
+basePath: /
 definitions:
   client.EmailEntity:
     properties:
@@ -77,7 +77,7 @@ paths:
     get:
       consumes:
       - application/json
-      description: 获取物品列表
+      description: 获取物品列表（需要认证）
       produces:
       - application/json
       responses:
@@ -87,13 +87,15 @@ paths:
             items:
               $ref: '#/definitions/model.Item'
             type: array
+      security:
+      - BearerAuth: []
       summary: 获取所有物品
       tags:
       - items
     post:
       consumes:
       - application/json
-      description: 创建新的物品
+      description: 创建新的物品（需要认证）
       parameters:
       - description: 物品信息
         in: body
@@ -108,6 +110,8 @@ paths:
           description: Created
           schema:
             $ref: '#/definitions/model.Item'
+      security:
+      - BearerAuth: []
       summary: 创建物品
       tags:
       - items
@@ -115,7 +119,7 @@ paths:
     delete:
       consumes:
       - application/json
-      description: 删除指定的物品
+      description: 删除指定的物品（需要认证）
       parameters:
       - description: 物品 ID
         in: path
@@ -132,13 +136,15 @@ paths:
           schema:
             additionalProperties: true
             type: object
+      security:
+      - BearerAuth: []
       summary: 删除物品
       tags:
       - items
     get:
       consumes:
       - application/json
-      description: 根据 ID 获取物品详情
+      description: 根据 ID 获取物品详情（需要认证）
       parameters:
       - description: 物品 ID
         in: path
@@ -157,13 +163,15 @@ paths:
           schema:
             additionalProperties: true
             type: object
+      security:
+      - BearerAuth: []
       summary: 获取单个物品
       tags:
       - items
     put:
       consumes:
       - application/json
-      description: 更新指定的物品
+      description: 更新指定的物品（需要认证）
       parameters:
       - description: 物品 ID
         in: path
@@ -188,10 +196,12 @@ paths:
           schema:
             additionalProperties: true
             type: object
+      security:
+      - BearerAuth: []
       summary: 更新物品
       tags:
       - items
-  /api/v1/login:
+  /login:
     post:
       consumes:
       - application/json
@@ -231,4 +241,9 @@ paths:
       summary: 用户登录
       tags:
       - auth
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
 swagger: "2.0"

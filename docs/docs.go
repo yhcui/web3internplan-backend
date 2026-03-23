@@ -17,7 +17,12 @@ const docTemplate = `{
     "paths": {
         "/api/v1/items": {
             "get": {
-                "description": "获取物品列表",
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "获取物品列表（需要认证）",
                 "consumes": [
                     "application/json"
                 ],
@@ -41,7 +46,12 @@ const docTemplate = `{
                 }
             },
             "post": {
-                "description": "创建新的物品",
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "创建新的物品（需要认证）",
                 "consumes": [
                     "application/json"
                 ],
@@ -75,7 +85,12 @@ const docTemplate = `{
         },
         "/api/v1/items/{id}": {
             "get": {
-                "description": "根据 ID 获取物品详情",
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "根据 ID 获取物品详情（需要认证）",
                 "consumes": [
                     "application/json"
                 ],
@@ -112,7 +127,12 @@ const docTemplate = `{
                 }
             },
             "put": {
-                "description": "更新指定的物品",
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "更新指定的物品（需要认证）",
                 "consumes": [
                     "application/json"
                 ],
@@ -158,7 +178,12 @@ const docTemplate = `{
                 }
             },
             "delete": {
-                "description": "删除指定的物品",
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "删除指定的物品（需要认证）",
                 "consumes": [
                     "application/json"
                 ],
@@ -192,7 +217,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/api/v1/login": {
+        "/login": {
             "post": {
                 "description": "调用外部认证服务进行用户登录",
                 "consumes": [
@@ -356,6 +381,13 @@ const docTemplate = `{
                 }
             }
         }
+    },
+    "securityDefinitions": {
+        "BearerAuth": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
     }
 }`
 
@@ -363,12 +395,14 @@ const docTemplate = `{
 var SwaggerInfo = &swag.Spec{
 	Version:          "1.0",
 	Host:             "localhost:8080",
-	BasePath:         "/api/v1",
+	BasePath:         "/",
 	Schemes:          []string{},
 	Title:            "Go Gin GORM API",
 	Description:      "Go + Gin + GORM 基础框架示例 API",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
+	LeftDelim:        "{{",
+	RightDelim:       "}}",
 }
 
 func init() {

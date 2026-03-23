@@ -1,6 +1,7 @@
 package router
 
 import (
+	"github.com/example/gin-gorm-app/internal/middleware"
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
@@ -23,13 +24,15 @@ func Setup(cfg *RouterConfig) *gin.Engine {
 		c.JSON(200, gin.H{"status": "ok"})
 	})
 
+	// 认证路由
+	r.POST("/login", handler.Login(cfg.AuthClient))
+
 	// API v1 路由组
 	v1 := r.Group("/api/v1")
+	v1.Use(middleware.AuthMiddleware())
 	{
-		// 认证路由
-		v1.POST("/login", handler.Login(cfg.AuthClient))
 
-		// Items 路由（示例）
+		// Items 路由（需要认证）
 		items := v1.Group("/items")
 		{
 			items.GET("", handler.GetItems)

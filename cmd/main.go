@@ -3,8 +3,8 @@ package main
 import (
 	"log"
 
-	_ "github.com/example/gin-gorm-app/docs"
 	"github.com/example/gin-gorm-app/configs"
+	_ "github.com/example/gin-gorm-app/docs"
 	"github.com/example/gin-gorm-app/internal/client"
 	"github.com/example/gin-gorm-app/internal/database"
 	"github.com/example/gin-gorm-app/internal/model"
@@ -17,7 +17,10 @@ import (
 // @version 1.0
 // @description Go + Gin + GORM 基础框架示例 API
 // @host localhost:8080
-// @BasePath /api/v1
+// @BasePath /
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
 
 func main() {
 	// 加载配置
@@ -48,7 +51,7 @@ func main() {
 	addr := ":" + cfg.Server.Port
 	log.Printf("服务器启动在 %s", addr)
 	log.Printf("Swagger UI: http://localhost%s/swagger/index.html", addr)
-	log.Printf("登录接口：POST http://localhost%s/api/v1/login", addr)
+	log.Printf("登录接口：POST http://localhost%s/login", addr)
 	log.Printf("Items 接口：http://localhost%s/api/v1/items", addr)
 
 	if err := r.Run(addr); err != nil {

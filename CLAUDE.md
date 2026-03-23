@@ -40,7 +40,7 @@ internal/
 ### API Endpoints
 
 - `GET /health` - Health check
-- `POST /api/v1/login` - User authentication (calls external service)
+- `POST /login` - User authentication (calls external service)
 - `GET/POST/PUT/DELETE /api/v1/items` - CRUD operations
 - `GET /swagger/*` - Swagger UI documentation
 
